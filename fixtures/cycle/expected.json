@@ -1,0 +1,8 @@
+{
+  "edges": [
+    ["main.js", "a.js"],
+    ["a.js", "b.js"],
+    ["b.js", "a.js"]
+  ],
+  "cyclicComponents": [["a.js", "b.js"]]
+}
