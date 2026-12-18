@@ -17,6 +17,7 @@ CodeAtlas helps developers understand, navigate and maintain software architectu
 ### Must have
 
 - Public repositories only; browse by GitHub username without sign-in or credentials.
+- Manual public pull request preview: compare base/head commits, changed dependencies, newly introduced cycles and potential dependents.
 - Repository and branch selection; manual analysis and reanalysis.
 - Run source retrieval and analysis in the browser; keep graph state in memory only.
 - Static analysis of `.js`, `.jsx`, `.ts`, `.tsx` and `.vue` source files.
@@ -28,7 +29,7 @@ CodeAtlas helps developers understand, navigate and maintain software architectu
 
 ### Explicitly out of scope
 
-Private repositories, user accounts, OAuth, persistent snapshots, backend jobs, AI chat, semantic architecture inference, runtime call graphs, automatic PR reviews, webhooks, architecture enforcement, multi-language support beyond the stated scope, team billing, subscriptions, IDE extensions and multi-repository system maps. Do not build these before validating the MVP.
+Private repositories, user accounts, OAuth, persistent snapshots, backend jobs, AI chat, semantic architecture inference, runtime call graphs, automated PR review bots/comments, webhooks, architecture enforcement, multi-language support beyond the stated scope, team billing, subscriptions, IDE extensions and multi-repository system maps. Do not build these before validating the MVP.
 
 ## 3. Technology decisions
 
@@ -44,7 +45,7 @@ Private repositories, user accounts, OAuth, persistent snapshots, backend jobs, 
 | Backend | None | Fetch and analyze in the browser |
 | Parsing | TypeScript Compiler API, @vue/compiler-sfc | Parse JS, TS and Vue in-browser |
 | GitHub | Unauthenticated REST API and raw.githubusercontent.com | Browse public repos and source |
-| Persistence | None | Graph lives for the current browser session |
+| Persistence | None for source/graphs; opt-in local metadata | Graph lives for the current browser session |
 | Jobs | None | Synchronous, bounded client-side work |
 | Deployment | Static hosting | No cloud backend or billing project |
 | Testing | Vitest, Playwright | Unit and browser verification |
@@ -157,7 +158,7 @@ Private repositories, user accounts, OAuth, background jobs and stored graphs ar
 
 ## 7. Persistence and backend
 
-There is no backend, database, object storage or persistent account data in this MVP. GitHub public endpoints provide the remote data; parsing, graph construction, layout and interaction happen in the browser. Results are temporary. Static hosting serves the built Vue application and needs a single-page-app route fallback.
+There is no backend, database, object storage or persistent account data in this MVP. GitHub public endpoints provide the remote data; parsing, graph construction, layout and interaction happen in the browser. Graph results are temporary; an explicit recent-history action stores only repository, branch and commit identifiers in browser local storage. Static hosting serves the built Vue application and needs a single-page-app route fallback.
 
 ## 8. UX and page design
 
@@ -227,6 +228,16 @@ Use the previously proposed dark developer-tool aesthetic: charcoal background, 
 - [ ] Recruit 5–10 external developers; observe usage and interview them.
 
 **Exit gate:** Public browsing and analysis work; input bounds and rate-limit errors are visible; feedback is collected before expanding scope.
+
+### Phase 5 — Review and architecture workflows
+
+- [ ] Validate the public PR impact preview in a browser with representative same-repository and fork-based PRs.
+- [ ] Add local architecture rules with evidence-backed dependency violations.
+- [ ] Surface explainable dependency hotspots using coupling and cycle metrics.
+- [ ] Add Vue route-to-component/store maps where static evidence is available.
+- [ ] Export a concise commit/PR architecture report.
+
+The PR preview implementation is in progress; keep its checkbox open until browser-level validation is complete. These extensions remain browser-local and public-data-only unless product validation justifies a separately reviewed design.
 
 ## 10. Testing and quality gates
 

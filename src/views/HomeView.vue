@@ -28,6 +28,7 @@ import { useExplorer, name, trace } from '../stores/explorer.js'
 import GraphCanvas from '../components/GraphCanvas.vue'
 import InspectorPanel from '../components/InspectorPanel.vue'
 import { session } from '../stores/session.js'
+import { saveRecentAnalysis } from '../services/recent-analyses.js'
 const active = session.value
 const s = active?.store ?? useExplorer()
 provide('explorer', s)
@@ -43,7 +44,9 @@ const tabs = [
 const mode = computed(() => route.name)
 const inspector = ref(!globalThis.matchMedia('(max-width: 760px)').matches),
   filters = ref(false),
-  help = ref(false)
+  help = ref(false),
+  actionMessage = ref(''),
+  shareUrl = ref('')
 const arch = computed(() => mode.value === 'architecture')
 const impact = computed(() => mode.value === 'impact')
 const cycle = computed(() => snapshot.cyclicComponents[s.cycle] || [])
@@ -86,6 +89,55 @@ function dismiss() {
 function toggleFilters() {
   filters.value = !filters.value
   s.query = String()
+}
+function downloadSnapshot() {
+  const contents = JSON.stringify(snapshot, null, 2)
+  const blob = new globalThis.Blob([contents], {
+    type: 'application/json',
+  })
+  const url = globalThis.URL.createObjectURL(blob)
+  const link = globalThis.document.createElement('a')
+  link.href = url
+  link.download = `${(active?.name || 'codeatlas-snapshot').replace(/[^a-z\d-]+/gi, '-')}-${snapshot.commitSha.slice(0, 7)}.json`
+  globalThis.document.body.append(link)
+  link.click()
+  link.remove()
+  globalThis.setTimeout(() => globalThis.URL.revokeObjectURL(url), 1000)
+}
+function saveLocally() {
+  if (!active) return
+  const [owner, name] = active.name.split('/')
+  try {
+    saveRecentAnalysis({
+      owner,
+      name,
+      fullName: active.name,
+      branch: active.branch,
+      sha: snapshot.commitSha,
+    })
+    actionMessage.value =
+      'Saved repository and commit identifiers only in this browser.'
+  } catch (error) {
+    actionMessage.value = `Could not save locally: ${error.message}`
+  }
+}
+async function copyShareLink() {
+  if (!active) return
+  const [owner, repo] = active.name.split('/')
+  const link = new globalThis.URL('/repositories', globalThis.location.origin)
+  link.search = new globalThis.URLSearchParams({
+    owner,
+    repo,
+    branch: active.branch,
+    sha: snapshot.commitSha,
+  }).toString()
+  shareUrl.value = link.href
+  try {
+    await globalThis.navigator.clipboard.writeText(link.href)
+    actionMessage.value = 'Pinned-commit analysis link copied.'
+  } catch {
+    actionMessage.value = 'Clipboard unavailable. Open or copy this link:'
+  }
 }
 watch(mode, () => {
   filters.value = false
@@ -133,6 +185,26 @@ watch(mode, () => {
         {{ new Date(active.finished).toLocaleString() }}
       </p>
       <p v-else>Fictional Vue storefront · main · Local demo snapshot</p>
+      <div class="overview-actions">
+        <button class="box" @click="downloadSnapshot">
+          Download graph data
+        </button>
+        <template v-if="active">
+          <button class="box" @click="copyShareLink">Copy commit link</button>
+          <button class="box" @click="saveLocally">Save to recent</button>
+        </template>
+      </div>
+      <p v-if="actionMessage" role="status" aria-live="polite">
+        {{ actionMessage }}
+      </p>
+      <a v-if="shareUrl" :href="shareUrl" target="_blank" rel="noopener">
+        {{ shareUrl }}
+      </a>
+      <p v-if="active && snapshot.sourceSummary">
+        Source inventory: {{ snapshot.sourceSummary.supportedFiles }} supported
+        files · {{ snapshot.sourceSummary.ignoredFiles }} ignored ·
+        {{ snapshot.sourceSummary.unsupportedFiles }} unsupported
+      </p>
       <div class="metrics">
         <div
           v-for="[label, value] in [
@@ -225,6 +297,14 @@ watch(mode, () => {
                   <option>1</option>
                   <option>2</option>
                   <option>3</option>
+                </select></label
+              >
+              <label v-if="s.focus"
+                >Direction
+                <select v-model="s.focusDirection">
+                  <option value="both">Incoming and outgoing</option>
+                  <option value="incoming">Incoming only</option>
+                  <option value="outgoing">Outgoing only</option>
                 </select></label
               >
             </div>

@@ -80,3 +80,29 @@ export function impact(snapshot, changed, { includeTypes = false } = {}) {
   }
   return queue.slice(1)
 }
+
+/** Find nearest dependents of any changed file in one reverse traversal. */
+export function impactFromChanges(
+  snapshot,
+  changedFiles,
+  { includeTypes = false } = {},
+) {
+  const { reverse } = adjacency(snapshot.nodes, snapshot.edges, includeTypes)
+  const seeds = [...new Set(changedFiles)].filter((id) => reverse.has(id))
+  const seen = new Set(seeds)
+  const queue = seeds.map((id) => ({ id, distance: 0, changedFile: id }))
+  for (let index = 0; index < queue.length; index++) {
+    const { id, distance } = queue[index]
+    for (const [source, via] of reverse.get(id)) {
+      if (seen.has(source)) continue
+      seen.add(source)
+      queue.push({
+        id: source,
+        distance: distance + 1,
+        via,
+        changedFile: queue[index].changedFile,
+      })
+    }
+  }
+  return queue.slice(seeds.length)
+}

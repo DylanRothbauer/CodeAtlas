@@ -44,6 +44,7 @@ export function explorer(snapshot, key) {
       list: false,
       focus: false,
       depth: 1,
+      focusDirection: 'both',
       changed: byId['src/services/client.ts']?.id ?? files[0].id,
       includeTypes: false,
       dependent: '',
@@ -88,9 +89,14 @@ export function explorer(snapshot, key) {
           for (let i = 0; i < s.depth; i++) {
             const prev = new Set(keep)
             for (const e of edges)
-              if (prev.has(e.source) || prev.has(e.target)) {
-                keep.add(e.source)
-                keep.add(e.target)
+              if (
+                (s.focusDirection !== 'incoming' && prev.has(e.source)) ||
+                (s.focusDirection !== 'outgoing' && prev.has(e.target))
+              ) {
+                if (s.focusDirection !== 'incoming' && prev.has(e.source))
+                  keep.add(e.target)
+                if (s.focusDirection !== 'outgoing' && prev.has(e.target))
+                  keep.add(e.source)
               }
           }
           for (const id of ids) if (!keep.has(id)) ids.delete(id)

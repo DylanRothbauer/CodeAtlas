@@ -20,6 +20,7 @@
  * @property {string} commitSha
  * @property {GraphNode[]} nodes
  * @property {GraphEdge[]} edges
+ * @property {{supportedFiles:number,ignoredFiles:number,unsupportedFiles:number}} [sourceSummary]
  * @property {string[][]} cyclicComponents
  * @property {{source:string,target:string,count:number}[]} moduleEdges
  * @property {{id:string,incoming:number,outgoing:number}[]} coupling

@@ -34,7 +34,7 @@ The CLI prints one JSON snapshot to stdout. Pass a local directory as the only a
 
 ## Public GitHub repositories
 
-Run `npm run dev`, open [Repositories](http://127.0.0.1:5173/repositories), enter a GitHub username, and search its public repositories. Select a repository and branch and analyze it to open the graph. No login, GitHub token, Firebase project, or environment file is required. GitHub API rate limits apply; analysis is bounded and runs in your browser. Results are temporary and are not saved.
+Run `npm run dev`, open [Repositories](http://127.0.0.1:5173/repositories), enter a GitHub username, and search its public repositories. Filter by language, sort by activity/stars/name, and select a repository and branch to analyze. Paste a public pull request URL to compare its base/head dependency graphs, changed files, new cycles, and potential impact. The graph supports search, directional focus, JSON export, branch comparison, pinned-commit links, and optional local recent-history metadata. No login, GitHub token, Firebase project, or environment file is required. GitHub API rate limits apply; analysis is bounded and runs in your browser. Graph results are temporary unless exported.
 
 See [public GitHub setup](docs/live-github.md) for how repository lookup and source fetching work, their limits, privacy details, and static deployment instructions.
 
