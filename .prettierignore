@@ -1,0 +1,7 @@
+node_modules
+.local
+.firebase
+dist
+coverage
+**/package-lock.json
+plan.md

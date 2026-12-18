@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "0.1.0",
+  "commitSha": "local",
+  "nodes": [
+    {
+      "id": "dir:src/components",
+      "label": "src/components",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/composables",
+      "label": "src/composables",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/pages",
+      "label": "src/pages",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/services",
+      "label": "src/services",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/stores",
+      "label": "src/stores",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/types",
+      "label": "src/types",
+      "kind": "module"
+    },
+    {
+      "id": "dir:src/utils",
+      "label": "src/utils",
+      "kind": "module"
+    },
+    {
+      "id": "npm:vue",
+      "label": "vue",
+      "kind": "external"
+    },
+    {
+      "id": "src/components/CartItem.vue",
+      "path": "src/components/CartItem.vue",
+      "label": "CartItem.vue",
+      "kind": "file",
+      "parentId": "dir:src/components"
+    },
+    {
+      "id": "src/components/OrderSummary.vue",
+      "path": "src/components/OrderSummary.vue",
+      "label": "OrderSummary.vue",
+      "kind": "file",
+      "parentId": "dir:src/components"
+    },
+    {
+      "id": "src/components/ProductBadge.vue",
+      "path": "src/components/ProductBadge.vue",
+      "label": "ProductBadge.vue",
+      "kind": "file",
+      "parentId": "dir:src/components"
+    },
+    {
+      "id": "src/components/ProductCard.vue",
+      "path": "src/components/ProductCard.vue",
+      "label": "ProductCard.vue",
+      "kind": "file",
+      "parentId": "dir:src/components"
+    },
+    {
+      "id": "src/composables/useCart.ts",
+      "path": "src/composables/useCart.ts",
+      "label": "useCart.ts",
+      "kind": "file",
+      "parentId": "dir:src/composables"
+    },
+    {
+      "id": "src/composables/useSearch.ts",
+      "path": "src/composables/useSearch.ts",
+      "label": "useSearch.ts",
+      "kind": "file",
+      "parentId": "dir:src/composables"
+    },
+    {
+      "id": "src/pages/CartPage.vue",
+      "path": "src/pages/CartPage.vue",
+      "label": "CartPage.vue",
+      "kind": "file",
+      "parentId": "dir:src/pages"
+    },
+    {
+      "id": "src/pages/CheckoutPage.vue",
+      "path": "src/pages/CheckoutPage.vue",
+      "label": "CheckoutPage.vue",
+      "kind": "file",
+      "parentId": "dir:src/pages"
+    },
+    {
+      "id": "src/pages/HomePage.vue",
+      "path": "src/pages/HomePage.vue",
+      "label": "HomePage.vue",
+      "kind": "file",
+      "parentId": "dir:src/pages"
+    },
+    {
+      "id": "src/services/auth.ts",
+      "path": "src/services/auth.ts",
+      "label": "auth.ts",
+      "kind": "file",
+      "parentId": "dir:src/services"
+    },
+    {
+      "id": "src/services/client.ts",
+      "path": "src/services/client.ts",
+      "label": "client.ts",
+      "kind": "file",
+      "parentId": "dir:src/services"
+    },
+    {
+      "id": "src/services/orders.ts",
+      "path": "src/services/orders.ts",
+      "label": "orders.ts",
+      "kind": "file",
+      "parentId": "dir:src/services"
+    },
+    {
+      "id": "src/services/products.ts",
+      "path": "src/services/products.ts",
+      "label": "products.ts",
+      "kind": "file",
+      "parentId": "dir:src/services"
+    },
+    {
+      "id": "src/stores/cart.ts",
+      "path": "src/stores/cart.ts",
+      "label": "cart.ts",
+      "kind": "file",
+      "parentId": "dir:src/stores"
+    },
+    {
+      "id": "src/stores/catalog.ts",
+      "path": "src/stores/catalog.ts",
+      "label": "catalog.ts",
+      "kind": "file",
+      "parentId": "dir:src/stores"
+    },
+    {
+      "id": "src/stores/session.ts",
+      "path": "src/stores/session.ts",
+      "label": "session.ts",
+      "kind": "file",
+      "parentId": "dir:src/stores"
+    },
+    {
+      "id": "src/types/order.ts",
+      "path": "src/types/order.ts",
+      "label": "order.ts",
+      "kind": "file",
+      "parentId": "dir:src/types"
+    },
+    {
+      "id": "src/types/product.ts",
+      "path": "src/types/product.ts",
+      "label": "product.ts",
+      "kind": "file",
+      "parentId": "dir:src/types"
+    },
+    {
+      "id": "src/types/user.ts",
+      "path": "src/types/user.ts",
+      "label": "user.ts",
+      "kind": "file",
+      "parentId": "dir:src/types"
+    },
+    {
+      "id": "src/utils/date.ts",
+      "path": "src/utils/date.ts",
+      "label": "date.ts",
+      "kind": "file",
+      "parentId": "dir:src/utils"
+    },
+    {
+      "id": "src/utils/price.ts",
+      "path": "src/utils/price.ts",
+      "label": "price.ts",
+      "kind": "file",
+      "parentId": "dir:src/utils"
+    },
+    {
+      "id": "src/utils/total.ts",
+      "path": "src/utils/total.ts",
+      "label": "total.ts",
+      "kind": "file",
+      "parentId": "dir:src/utils"
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/components/CartItem.vue",
+      "target": "src/utils/price.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/components/CartItem.vue",
+          "line": 2,
+          "specifier": "../utils/price"
+        }
+      ]
+    },
+    {
+      "source": "src/components/OrderSummary.vue",
+      "target": "src/utils/total.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/components/OrderSummary.vue",
+          "line": 2,
+          "specifier": "../utils/total"
+        }
+      ]
+    },
+    {
+      "source": "src/components/ProductCard.vue",
+      "target": "src/utils/price.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/components/ProductCard.vue",
+          "line": 2,
+          "specifier": "../utils/price"
+        }
+      ]
+    },
+    {
+      "source": "src/composables/useCart.ts",
+      "target": "npm:vue",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/composables/useCart.ts",
+          "line": 2,
+          "specifier": "vue"
+        }
+      ]
+    },
+    {
+      "source": "src/composables/useCart.ts",
+      "target": "src/services/orders.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/composables/useCart.ts",
+          "line": 1,
+          "specifier": "../services/orders"
+        }
+      ]
+    },
+    {
+      "source": "src/composables/useSearch.ts",
+      "target": "npm:vue",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/composables/useSearch.ts",
+          "line": 2,
+          "specifier": "vue"
+        }
+      ]
+    },
+    {
+      "source": "src/composables/useSearch.ts",
+      "target": "src/services/products.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/composables/useSearch.ts",
+          "line": 1,
+          "specifier": "../services/products"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/CartPage.vue",
+      "target": "src/components/CartItem.vue",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/CartPage.vue",
+          "line": 2,
+          "specifier": "../components/CartItem.vue"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/CartPage.vue",
+      "target": "src/composables/useCart.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/CartPage.vue",
+          "line": 4,
+          "specifier": "../composables/useCart"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/CartPage.vue",
+      "target": "src/stores/cart.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/CartPage.vue",
+          "line": 3,
+          "specifier": "../stores/cart"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/CheckoutPage.vue",
+      "target": "src/components/OrderSummary.vue",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/CheckoutPage.vue",
+          "line": 2,
+          "specifier": "../components/OrderSummary.vue"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/CheckoutPage.vue",
+      "target": "src/stores/cart.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/CheckoutPage.vue",
+          "line": 3,
+          "specifier": "../stores/cart"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/HomePage.vue",
+      "target": "src/components/ProductCard.vue",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/HomePage.vue",
+          "line": 2,
+          "specifier": "../components/ProductCard.vue"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/HomePage.vue",
+      "target": "src/composables/useSearch.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/HomePage.vue",
+          "line": 4,
+          "specifier": "../composables/useSearch"
+        }
+      ]
+    },
+    {
+      "source": "src/pages/HomePage.vue",
+      "target": "src/stores/catalog.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/pages/HomePage.vue",
+          "line": 3,
+          "specifier": "../stores/catalog"
+        }
+      ]
+    },
+    {
+      "source": "src/services/auth.ts",
+      "target": "src/services/client.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/services/auth.ts",
+          "line": 1,
+          "specifier": "./client"
+        }
+      ]
+    },
+    {
+      "source": "src/services/auth.ts",
+      "target": "src/types/user.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/services/auth.ts",
+          "line": 2,
+          "specifier": "../types/user"
+        }
+      ]
+    },
+    {
+      "source": "src/services/client.ts",
+      "target": "src/services/auth.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/services/client.ts",
+          "line": 1,
+          "specifier": "./auth"
+        }
+      ]
+    },
+    {
+      "source": "src/services/orders.ts",
+      "target": "src/services/client.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/services/orders.ts",
+          "line": 1,
+          "specifier": "./client"
+        }
+      ]
+    },
+    {
+      "source": "src/services/orders.ts",
+      "target": "src/types/order.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/services/orders.ts",
+          "line": 2,
+          "specifier": "../types/order"
+        }
+      ]
+    },
+    {
+      "source": "src/services/products.ts",
+      "target": "src/services/client.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/services/products.ts",
+          "line": 1,
+          "specifier": "./client"
+        }
+      ]
+    },
+    {
+      "source": "src/services/products.ts",
+      "target": "src/types/product.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/services/products.ts",
+          "line": 2,
+          "specifier": "../types/product"
+        }
+      ]
+    },
+    {
+      "source": "src/stores/cart.ts",
+      "target": "src/services/orders.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/stores/cart.ts",
+          "line": 1,
+          "specifier": "../services/orders"
+        }
+      ]
+    },
+    {
+      "source": "src/stores/cart.ts",
+      "target": "src/utils/total.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/stores/cart.ts",
+          "line": 2,
+          "specifier": "../utils/total"
+        }
+      ]
+    },
+    {
+      "source": "src/stores/catalog.ts",
+      "target": "src/services/client.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/stores/catalog.ts",
+          "line": 2,
+          "specifier": "../services/client"
+        }
+      ]
+    },
+    {
+      "source": "src/stores/catalog.ts",
+      "target": "src/services/products.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/stores/catalog.ts",
+          "line": 1,
+          "specifier": "../services/products"
+        }
+      ]
+    },
+    {
+      "source": "src/stores/session.ts",
+      "target": "src/services/auth.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/stores/session.ts",
+          "line": 1,
+          "specifier": "../services/auth"
+        }
+      ]
+    },
+    {
+      "source": "src/types/order.ts",
+      "target": "src/types/product.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/types/order.ts",
+          "line": 1,
+          "specifier": "./product"
+        }
+      ]
+    },
+    {
+      "source": "src/utils/price.ts",
+      "target": "src/types/product.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/utils/price.ts",
+          "line": 1,
+          "specifier": "../types/product"
+        }
+      ]
+    },
+    {
+      "source": "src/utils/total.ts",
+      "target": "src/types/order.ts",
+      "kind": "type",
+      "evidence": [
+        {
+          "path": "src/utils/total.ts",
+          "line": 2,
+          "specifier": "../types/order"
+        }
+      ]
+    },
+    {
+      "source": "src/utils/total.ts",
+      "target": "src/utils/price.ts",
+      "kind": "static",
+      "evidence": [
+        {
+          "path": "src/utils/total.ts",
+          "line": 1,
+          "specifier": "./price"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "cyclicComponents": [["src/services/auth.ts", "src/services/client.ts"]],
+  "coupling": [
+    {
+      "id": "src/components/CartItem.vue",
+      "incoming": 1,
+      "outgoing": 1
+    },
+    {
+      "id": "src/components/OrderSummary.vue",
+      "incoming": 1,
+      "outgoing": 1
+    },
+    {
+      "id": "src/components/ProductBadge.vue",
+      "incoming": 0,
+      "outgoing": 0
+    },
+    {
+      "id": "src/components/ProductCard.vue",
+      "incoming": 1,
+      "outgoing": 1
+    },
+    {
+      "id": "src/composables/useCart.ts",
+      "incoming": 1,
+      "outgoing": 1
+    },
+    {
+      "id": "src/composables/useSearch.ts",
+      "incoming": 1,
+      "outgoing": 1
+    },
+    {
+      "id": "src/pages/CartPage.vue",
+      "incoming": 0,
+      "outgoing": 3
+    },
+    {
+      "id": "src/pages/CheckoutPage.vue",
+      "incoming": 0,
+      "outgoing": 2
+    },
+    {
+      "id": "src/pages/HomePage.vue",
+      "incoming": 0,
+      "outgoing": 3
+    },
+    {
+      "id": "src/services/auth.ts",
+      "incoming": 2,
+      "outgoing": 2
+    },
+    {
+      "id": "src/services/client.ts",
+      "incoming": 4,
+      "outgoing": 1
+    },
+    {
+      "id": "src/services/orders.ts",
+      "incoming": 2,
+      "outgoing": 2
+    },
+    {
+      "id": "src/services/products.ts",
+      "incoming": 2,
+      "outgoing": 2
+    },
+    {
+      "id": "src/stores/cart.ts",
+      "incoming": 2,
+      "outgoing": 2
+    },
+    {
+      "id": "src/stores/catalog.ts",
+      "incoming": 1,
+      "outgoing": 2
+    },
+    {
+      "id": "src/stores/session.ts",
+      "incoming": 0,
+      "outgoing": 1
+    },
+    {
+      "id": "src/types/order.ts",
+      "incoming": 2,
+      "outgoing": 1
+    },
+    {
+      "id": "src/types/product.ts",
+      "incoming": 3,
+      "outgoing": 0
+    },
+    {
+      "id": "src/types/user.ts",
+      "incoming": 1,
+      "outgoing": 0
+    },
+    {
+      "id": "src/utils/date.ts",
+      "incoming": 0,
+      "outgoing": 0
+    },
+    {
+      "id": "src/utils/price.ts",
+      "incoming": 3,
+      "outgoing": 1
+    },
+    {
+      "id": "src/utils/total.ts",
+      "incoming": 2,
+      "outgoing": 2
+    }
+  ],
+  "moduleEdges": [
+    {
+      "source": "dir:src/components",
+      "target": "dir:src/utils",
+      "count": 3
+    },
+    {
+      "source": "dir:src/composables",
+      "target": "dir:src/services",
+      "count": 2
+    },
+    {
+      "source": "dir:src/pages",
+      "target": "dir:src/components",
+      "count": 3
+    },
+    {
+      "source": "dir:src/pages",
+      "target": "dir:src/composables",
+      "count": 2
+    },
+    {
+      "source": "dir:src/pages",
+      "target": "dir:src/stores",
+      "count": 3
+    },
+    {
+      "source": "dir:src/services",
+      "target": "dir:src/types",
+      "count": 3
+    },
+    {
+      "source": "dir:src/stores",
+      "target": "dir:src/services",
+      "count": 4
+    },
+    {
+      "source": "dir:src/stores",
+      "target": "dir:src/utils",
+      "count": 1
+    },
+    {
+      "source": "dir:src/utils",
+      "target": "dir:src/types",
+      "count": 2
+    }
+  ],
+  "metrics": {
+    "files": 22,
+    "internalEdges": 29,
+    "unresolvedImports": 0,
+    "cyclicComponents": 1
+  }
+}
